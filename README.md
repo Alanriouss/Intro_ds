@@ -14,7 +14,7 @@ based on combinations of major cardiovascular risk factors and reported cardiova
 | Lê Nguyễn Trúc Phương | ITDSIU25029 | Data Analyst |
 | Nguyễn Trần Phước Lộc | ITDSIU25020 | Visualisation Lead |
 | Huỳnh Bá Dũng | ITDSIU25012 | Reproducibility Lead |
-| Dương Minh Chính | ITDSIU25007 | Ethics and Privacy Officer |
+| Dương Minh Chính | ITDSIU25007 | Ethics and Privacy Officer; Machine Learning extension (optional bonus) |
 
 Some scripts and notebooks refer to roles by the proposal's codes: M1 Product Owner, M2 Data Engineer, M3 Data Analyst, M4 Visualisation Lead, M5 Reproducibility Lead, M6 Ethics and Privacy Officer (same order as the table above).
 
