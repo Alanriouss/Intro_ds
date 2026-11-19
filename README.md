@@ -57,10 +57,11 @@ docs/ai_use_note.md          how AI assistance was used (draft, to be confirmed 
 notebooks/01_data_preparation.ipynb       builds the working dataset from the CDC file (Data Engineer)
 notebooks/02_d2_data_profiling_cleaning.ipynb   D2: profiling, cleaning log and five data manipulations; writes the clean dataset
 notebooks/03_priority_analysis.ipynb      D3: survey-weighted prevalence, models, priority-group candidates
+notebooks/04_ml_bonus.ipynb               optional ML extension (Logistic Regression, Random Forest); writes docs/ml_notes.md and figures/ml_confusion_matrix.*
 scripts/                     01_verify_source.py, 02_build_working_dataset.py (used by notebook 01); make_d2_zip.py (packs the D2 submission)
 ```
 
-Pipeline: `LLCP2023.XPT` → notebook 01 → `brfss2023_working.parquet` → notebook 02 → `brfss2023_clean.parquet` → notebook 03 → `docs/d3_outputs/*.csv` → charts.
+Pipeline: `LLCP2023.XPT` → notebook 01 → `brfss2023_working.parquet` → notebook 02 → `brfss2023_clean.parquet` → notebook 03 → `docs/d3_outputs/*.csv` → charts. Optional: notebook 03 → `brfss2023_ml_frozen.parquet` → notebook 04 → `docs/ml_notes.md`.
 
 ## Reproduce
 
@@ -68,8 +69,9 @@ Python 3.12 or newer. Run every command from the project root.
 
 1. `python -m pip install -r requirements.txt`
 2. **Fastest route (D3 only).** `data/processed/brfss2023_clean.parquet` is already in the repository. Open `notebooks/03_priority_analysis.ipynb` and choose **Restart kernel → Run All**. It rewrites `docs/d3_outputs/` and creates the git-ignored ML file.
-3. **Full route.** Download the CDC file as described in `data/README.md` (sections 2 and 7), run `notebooks/01_data_preparation.ipynb` (about 1.2 GB read), then notebook 02, then notebook 03.
-4. Check any rebuilt file against the SHA-256 values in `data/README.md`. A different pyarrow version can change the hash without changing the data; compare the shape and the key totals in `docs/d2_outputs/d2_sample_flow.csv` in that case.
+3. **Optional ML extension.** After notebook 03, run `notebooks/04_ml_bonus.ipynb`. It stops if the frozen file's SHA-256 differs from `docs/d3_outputs/ml_data_contract.md` (see step 5). It is separate from the required D3 analysis.
+4. **Full route.** Download the CDC file as described in `data/README.md` (sections 2 and 7), run `notebooks/01_data_preparation.ipynb` (about 1.2 GB read), then notebook 02, then notebook 03.
+5. Check any rebuilt file against the SHA-256 values in `data/README.md`. A different pyarrow version can change the hash without changing the data; compare the shape and the key totals in `docs/d2_outputs/d2_sample_flow.csv` in that case.
 
 The seed is fixed at 42 in every notebook; D2 and D3 use no randomness except the 1,000-row sample written by notebook 01.
 
