@@ -38,7 +38,7 @@ CDC Behavioral Risk Factor Surveillance System (BRFSS) 2023, combined landline a
 |---|---|---|---|
 | D1 | Proposal | Blackboard | submitted |
 | D2 | Data and profiling: load and merge, data profile, cleaning log, five data manipulations | `notebooks/02_d2_data_profiling_cleaning.ipynb`, outputs in `docs/d2_outputs/` | submitted |
-| D3 | Statistical relationship (risk factors and reported CVD), priority-group candidates, at least three charts, reproducibility package | `notebooks/03_priority_analysis.ipynb`, outputs in `docs/d3_outputs/` | analysis done; charts, final README and environment file pending |
+| D3 | Statistical relationship (risk factors and reported CVD), priority-group candidates, at least three charts, reproducibility package | `notebooks/03_priority_analysis.ipynb` (charts in section 6.2), outputs in `docs/d3_outputs/`, charts in `figures/` | ready to submit (22 Nov 2026) |
 | D4 | Report and slides | not in this repository | due 22 Nov 2026 |
 
 ## Repository layout
@@ -53,10 +53,11 @@ docs/                        variable dictionary, source verification, manifest,
 docs/cdc/                    CDC calculated-variable documentation (PDF)
 docs/d2_outputs/             D2 tables: data profile, cleaning log, sample flow, prevalence tables, integrity checks
 docs/d3_outputs/             D3 tables: prevalence by risk count, logistic models, candidate table, sensitivity, ML data contract
+figures/                     fig1 to fig4: the four D3 charts (written by notebook 03, section 6.2); ml_*: the ML figures (written by notebook 04)
 docs/ai_use_note.md          how AI assistance was used (draft, to be confirmed by the Ethics and Privacy Officer)
 notebooks/01_data_preparation.ipynb       builds the working dataset from the CDC file (Data Engineer)
 notebooks/02_d2_data_profiling_cleaning.ipynb   D2: profiling, cleaning log and five data manipulations; writes the clean dataset
-notebooks/03_priority_analysis.ipynb      D3: survey-weighted prevalence, models, priority-group candidates
+notebooks/03_priority_analysis.ipynb      D3: survey-weighted prevalence, models, priority-group candidates, four charts
 notebooks/04_ml_bonus.ipynb               optional ML extension (Logistic Regression, Random Forest); writes docs/ml_notes.md and figures/ml_confusion_matrix.*
 scripts/                     01_verify_source.py, 02_build_working_dataset.py (used by notebook 01); make_d2_zip.py (packs the D2 submission)
 ```
@@ -68,7 +69,7 @@ Pipeline: `LLCP2023.XPT` → notebook 01 → `brfss2023_working.parquet` → not
 Python 3.12 or newer. Run every command from the project root.
 
 1. `python -m pip install -r requirements.txt`
-2. **Fastest route (D3 only).** `data/processed/brfss2023_clean.parquet` is already in the repository. Open `notebooks/03_priority_analysis.ipynb` and choose **Restart kernel → Run All**. It rewrites `docs/d3_outputs/` and creates the git-ignored ML file.
+2. **Fastest route (D3 only).** `data/processed/brfss2023_clean.parquet` is already in the repository. Open `notebooks/03_priority_analysis.ipynb` and choose **Restart kernel → Run All**. It rewrites `docs/d3_outputs/`, redraws the four charts in `figures/` and creates the git-ignored ML file.
 3. **Optional ML extension.** After notebook 03, run `notebooks/04_ml_bonus.ipynb`. It stops if the frozen file's SHA-256 differs from `docs/d3_outputs/ml_data_contract.md` (see step 5). It is separate from the required D3 analysis.
 4. **Full route.** Download the CDC file as described in `data/README.md` (sections 2 and 7), run `notebooks/01_data_preparation.ipynb` (about 1.2 GB read), then notebook 02, then notebook 03.
 5. Check any rebuilt file against the SHA-256 values in `data/README.md`. A different pyarrow version can change the hash without changing the data; compare the shape and the key totals in `docs/d2_outputs/d2_sample_flow.csv` in that case.
