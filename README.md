@@ -59,7 +59,7 @@ notebooks/01_data_preparation.ipynb       builds the working dataset from the CD
 notebooks/02_d2_data_profiling_cleaning.ipynb   D2: profiling, cleaning log and five data manipulations; writes the clean dataset
 notebooks/03_priority_analysis.ipynb      D3: survey-weighted prevalence, models, priority-group candidates, four charts
 notebooks/04_ml_bonus.ipynb               optional ML extension (Logistic Regression, Random Forest); writes docs/ml_notes.md and figures/ml_confusion_matrix.*
-scripts/                     01_verify_source.py, 02_build_working_dataset.py (used by notebook 01); make_d2_zip.py (packs the D2 submission)
+scripts/                     01_verify_source.py, 02_build_working_dataset.py (used by notebook 01); make_d2_zip.py and make_d3_zip.py (pack the D2 and D3 submissions)
 ```
 
 Pipeline: `LLCP2023.XPT` → notebook 01 → `brfss2023_working.parquet` → notebook 02 → `brfss2023_clean.parquet` → notebook 03 → `docs/d3_outputs/*.csv` → charts. Optional: notebook 03 → `brfss2023_ml_frozen.parquet` → notebook 04 → `docs/ml_notes.md`.
