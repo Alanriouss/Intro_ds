@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Prioritizing Cardiovascular Screening Outreach: A Survey-Weighted Analysis of CDC BRFSS 2023"
+abstract: >-
+  Course project for IT135IU Introduction to Data Science, International University,
+  VNU-HCM. Using CDC BRFSS 2023 (321,978 complete-case adults, survey-weighted), the
+  project ranks 15 age-by-risk-factor groups and identifies five priority groups that
+  hold 76.4% of reported cardiovascular disease in 37.5% of adults.
+authors:
+  - family-names: "Vũ"
+    given-names: "Tiến Dũng"
+    alias: "harryvu9310"
+    affiliation: "International University, VNU-HCM"
+  - family-names: "Mai"
+    given-names: "Hoàng Gia Bảo"
+    alias: "Sleepzcalors"
+    affiliation: "International University, VNU-HCM"
+  - family-names: "Lê"
+    given-names: "Nguyễn Trúc Phương"
+    alias: "wwllpp"
+    affiliation: "International University, VNU-HCM"
+  - family-names: "Nguyễn"
+    given-names: "Trần Phước Lộc"
+    alias: "LocDS2007"
+    affiliation: "International University, VNU-HCM"
+  - family-names: "Huỳnh"
+    given-names: "Bá Dũng"
+    alias: "Alanriouss"
+    affiliation: "International University, VNU-HCM"
+  - family-names: "Dương"
+    given-names: "Minh Chính"
+    alias: "Uknow120"
+    affiliation: "International University, VNU-HCM"
+date-released: 2026-11-29
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/Alanriouss/Intro_ds"
+keywords:
+  - data science
+  - public health
+  - cardiovascular disease
+  - BRFSS
+  - survey weights

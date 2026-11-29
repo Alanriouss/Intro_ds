@@ -108,14 +108,14 @@ The seed is fixed at 42 in every notebook; D2 and D3 use no randomness except th
 
 ## Team
 
-| Member | Student ID | Role |
-|---|---|---|
-| Vũ Tiến Dũng | ITDSIU25011 | Product Owner |
-| Mai Hoàng Gia Bảo | ITDSIU25005 | Data Engineer |
-| Lê Nguyễn Trúc Phương | ITDSIU25029 | Data Analyst |
-| Nguyễn Trần Phước Lộc | ITDSIU25020 | Visualisation Lead |
-| Huỳnh Bá Dũng | ITDSIU25012 | Reproducibility Lead |
-| Dương Minh Chính | ITDSIU25007 | Ethics and Privacy Officer; Machine Learning extension (optional bonus) |
+| Member | Student ID | Role | GitHub |
+|---|---|---|---|
+| Vũ Tiến Dũng | ITDSIU25011 | Product Owner | [@harryvu9310](https://github.com/harryvu9310) |
+| Mai Hoàng Gia Bảo | ITDSIU25005 | Data Engineer | [@Sleepzcalors](https://github.com/Sleepzcalors) |
+| Lê Nguyễn Trúc Phương | ITDSIU25029 | Data Analyst | [@wwllpp](https://github.com/wwllpp) |
+| Nguyễn Trần Phước Lộc | ITDSIU25020 | Visualisation Lead | [@LocDS2007](https://github.com/LocDS2007) |
+| Huỳnh Bá Dũng | ITDSIU25012 | Reproducibility Lead | [@Alanriouss](https://github.com/Alanriouss) |
+| Dương Minh Chính | ITDSIU25007 | Ethics and Privacy Officer; Machine Learning extension (optional bonus) | [@Uknow120](https://github.com/Uknow120) |
 
 Some scripts and notebooks refer to roles by the proposal's codes: M1 Product Owner, M2 Data Engineer, M3 Data Analyst, M4 Visualisation Lead, M5 Reproducibility Lead, M6 Ethics and Privacy Officer (same order as the table above).
 
@@ -147,11 +147,14 @@ The public BRFSS file has no names or direct identifiers; no attempt was made to
 
 ```
 README.md                    this file
+LICENSE                      MIT for the team's code; CDC data stay under CDC's terms
+CITATION.cff                 citation metadata (GitHub: "Cite this repository")
+assets/                      README banner and key-result cards
 requirements.txt             Python packages used (see the header of the file for the Python versions)
 data/README.md               source, retrieval record, checksums, terms of use, decisions handed to analysis
 data/lookup/                 state_lookup.csv: state FIPS -> name, USPS code, Census region (used in the D2 merge)
 data/processed/              brfss2023_clean.parquet (tracked); other generated files are git-ignored
-docs/                        variable dictionary, source verification, manifest, data profile
+docs/                        variable dictionary, source verification, manifest, data profile; index in docs/README.md
 docs/cdc/                    CDC calculated-variable documentation (PDF)
 docs/d2_outputs/             D2 tables: data profile, cleaning log, sample flow, prevalence tables, integrity checks
 docs/d3_outputs/             D3 tables: prevalence by risk count, logistic models, candidate table, sensitivity, ML data contract
@@ -181,6 +184,9 @@ scripts/                     01_verify_source.py, 02_build_working_dataset.py (u
 
 ## Citation
 
+GitHub's **Cite this repository** button (from `CITATION.cff`) gives APA and BibTeX. BibTeX:
+
+
 ```bibtex
 @misc{it135iu_topic15_2026,
   title        = {Prioritizing Cardiovascular Screening Outreach: A Survey-Weighted Analysis of CDC BRFSS 2023},
@@ -190,3 +196,7 @@ scripts/                     01_verify_source.py, 02_build_working_dataset.py (u
   url          = {https://github.com/Alanriouss/Intro_ds}
 }
 ```
+
+## License
+
+Code and documentation: [MIT](LICENSE). The BRFSS data and the CDC documents in `docs/cdc/` remain under CDC's terms of use (`data/README.md`, section 4).
