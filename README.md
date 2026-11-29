@@ -38,8 +38,8 @@ CDC Behavioral Risk Factor Surveillance System (BRFSS) 2023, combined landline a
 |---|---|---|---|
 | D1 | Proposal | Blackboard | submitted |
 | D2 | Data and profiling: load and merge, data profile, cleaning log, five data manipulations | `notebooks/02_d2_data_profiling_cleaning.ipynb`, outputs in `docs/d2_outputs/` | submitted |
-| D3 | Statistical relationship (risk factors and reported CVD), priority-group candidates, at least three charts, reproducibility package | `notebooks/03_priority_analysis.ipynb` (charts in section 6.2), outputs in `docs/d3_outputs/`, charts in `figures/` | ready to submit (22 Nov 2026) |
-| D4 | Report and slides | not in this repository | due 22 Nov 2026 |
+| D3 | Statistical relationship (risk factors and reported CVD), priority-group candidates, at least three charts, reproducibility package | `notebooks/03_priority_analysis.ipynb` (charts in section 6.2), outputs in `docs/d3_outputs/`, charts in `figures/` | submitted |
+| D4 | Final report (PDF) and slides (PPTX) | Blackboard (not in this repository) | submitted on Blackboard (deadline 29 Nov 2026) |
 
 ## Repository layout
 
@@ -54,7 +54,7 @@ docs/cdc/                    CDC calculated-variable documentation (PDF)
 docs/d2_outputs/             D2 tables: data profile, cleaning log, sample flow, prevalence tables, integrity checks
 docs/d3_outputs/             D3 tables: prevalence by risk count, logistic models, candidate table, sensitivity, ML data contract
 figures/                     fig1 to fig4: the four D3 charts (written by notebook 03, section 6.2); ml_*: the ML figures (written by notebook 04)
-docs/ai_use_note.md          how AI assistance was used (draft, to be confirmed by the Ethics and Privacy Officer)
+docs/ai_use_note.md          how AI assistance was used (final, reviewed by the Ethics and Privacy Officer)
 notebooks/01_data_preparation.ipynb       builds the working dataset from the CDC file (Data Engineer)
 notebooks/02_d2_data_profiling_cleaning.ipynb   D2: profiling, cleaning log and five data manipulations; writes the clean dataset
 notebooks/03_priority_analysis.ipynb      D3: survey-weighted prevalence, models, priority-group candidates, four charts
